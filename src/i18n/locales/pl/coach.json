@@ -30,7 +30,8 @@
     "get_health": "Sprawdzam Twój Health Monitor…",
     "get_report": "Czytam Twój raport…",
     "get_profile": "Sprawdzam Twój profil…",
-    "default": "Patrzę na Twoje dane…"
+    "default": "Patrzę na Twoje dane…",
+    "get_strength_workouts": "Czytam Twój dziennik Hevy…"
   },
   "errors": {
     "limit": "Zwolnij trochę. Spróbuj ponownie za chwilę.",
@@ -148,7 +149,18 @@
     "chats": "Czaty",
     "chatsHint": "Zapisane na tym telefonie, widoczne tylko dla Ciebie.",
     "saving": "Zapisywanie…",
-    "activities": "Aktywności"
+    "activities": "Aktywności",
+    "hevy": "Hevy",
+    "hevyHint": "Dzięki kluczowi API Hevy coach widzi Twoje ćwiczenia, serie i ciężary. Znajdziesz go w Hevy w Ustawienia › Developer (wymaga Hevy Pro).",
+    "hevyKey": "Klucz API Hevy",
+    "hevySave": "Sprawdź i zapisz",
+    "hevyTesting": "Sprawdzanie…",
+    "hevyRemove": "Usuń klucz Hevy",
+    "hevySaved": "Hevy połączone",
+    "hevyRemoved": "Klucz Hevy usunięty",
+    "hevyErrorKey": "Hevy odrzuciło ten klucz. Sprawdź go i spróbuj ponownie.",
+    "hevyErrorNetwork": "Brak połączenia z Hevy. Spróbuj ponownie.",
+    "hevyErrorFailed": "Hevy nie odpowiada. Spróbuj później."
   },
   "setup": {
     "consentTitle": "Zanim zaczniesz",
@@ -225,7 +237,11 @@
     "open": "Otwórz",
     "openLabel": "Otwórz {{what}}",
     "clear": "Wyraźny efekt",
-    "unclear": "Niejasny"
+    "unclear": "Niejasny",
+    "strengthTitle": "Siła, {{start}} – {{end}}",
+    "noStrength": "Brak treningów siłowych w tym okresie.",
+    "hevyNotConnected": "Hevy nie jest połączone. Dodaj klucz w ustawieniach Coach.",
+    "hevyFailed": "Nie można teraz odczytać Hevy."
   },
   "sleep": {
     "question": "Przeanalizuj mój sen kończący się {{day}}."

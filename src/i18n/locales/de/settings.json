@@ -236,7 +236,9 @@
     "testTitle": "Recovery bereit",
     "testBody": "{{body}} · ein Test von Pulse",
     "testSent": "Testbenachrichtigung gesendet",
-    "testFailed": "Benachrichtigung konnte nicht angezeigt werden"
+    "testFailed": "Benachrichtigung konnte nicht angezeigt werden",
+    "morningBrief": "Morgenbericht",
+    "morningBriefHint": "Wenn die heutige Recovery bereit ist: die Nacht, die Einheiten und das Essen von gestern und ein Plan für heute, geschrieben mit deinem KI-Schlüssel. Braucht die Hintergrundsynchronisierung."
   },
   "live": {
     "status": {

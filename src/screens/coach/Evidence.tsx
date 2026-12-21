@@ -5,7 +5,7 @@ import { DAY, formatDay } from "@/lib/format";
 import type { ReactNode } from "react";
 import { View } from "react-native";
 import { useTranslation } from "react-i18next";
-import { ArrowUpRight } from "lucide-react-native";
+import { ArrowDownRight, ArrowRight, ArrowUpRight, type LucideIcon } from "lucide-react-native";
 import type { CoachOutputs } from "@/coach/tools";
 import { i18n } from "@/i18n/config";
 import { normalizeReason, reasonCopy, type Metric } from "@/lib/reasons";
@@ -22,6 +22,9 @@ import { Sparkline } from "@/ui/metrics/Sparkline";
 import { zoneBars } from "@/screens/_lib/view";
 
 const NOTE = "text-[13px] leading-5 text-muted-foreground";
+
+/** An exercise against its previous session (hevy.ts compare). */
+const TREND_ICON: Record<"up" | "same" | "down", LucideIcon> = { up: ArrowUpRight, same: ArrowRight, down: ArrowDownRight };
 
 function metric(m: { value: number | null; reason?: string | null; provisional?: boolean }): Metric<number> {
   return { value: m.value, reason: m.value === null ? normalizeReason(m.reason) : null, provisional: m.provisional ?? false } as Metric<number>;
@@ -226,6 +229,34 @@ export function Evidence({ name, output }: { name: string; output: unknown }) {
         </EvidenceCard>
         <BasedOn href={`/reports/${encodeURIComponent(d.period)}`}>{t("evidence.reportTitle", { start: day(d.start), end: day(d.end) })}</BasedOn>
       </View>
+    );
+  }
+  if (name === "get_strength_workouts") {
+    const d = output as CoachOutputs["get_strength_workouts"];
+    if (!d.workouts) return <Text className={NOTE}>{t(d.reason === "not_connected" ? "evidence.hevyNotConnected" : "evidence.hevyFailed")}</Text>;
+    const strength = d as Extract<CoachOutputs["get_strength_workouts"], { start: string }>;
+    return (
+      <EvidenceCard title={t("evidence.strengthTitle", { start: day(strength.start), end: day(strength.end) })}>
+        {strength.workouts.length ? (
+          strength.workouts.slice(0, 3).map((w) => (
+            <View key={`${w.day}-${w.title}`} className="py-1.5">
+              <Text className="text-[14px] font-semibold leading-5 text-foreground">{w.title}</Text>
+              <Text className="text-xs leading-4 text-muted-foreground">{t("evidence.workoutCaption", { day: day(w.day), minutes: w.minutes })}</Text>
+              {w.exercises.slice(0, 6).map((e) => (
+                <View key={e.name} className="mt-1 flex-row items-center gap-2">
+                  {e.vsPrevious ? <Icon icon={TREND_ICON[e.vsPrevious]} size={13} tone={e.vsPrevious === "down" ? "muted-foreground" : "coach-text"} /> : <View className="w-[13px]" />}
+                  <Text className="min-w-0 flex-1 text-[13px] leading-5 text-foreground-secondary" numberOfLines={1}>
+                    {e.name}
+                  </Text>
+                  <Text className="text-[13px] leading-5 tabular-nums text-foreground">{e.workingSets.at(-1) ?? ""}</Text>
+                </View>
+              ))}
+            </View>
+          ))
+        ) : (
+          <Text className={NOTE}>{t("evidence.noStrength")}</Text>
+        )}
+      </EvidenceCard>
     );
   }
   if (name === "get_profile") return <BasedOn bare href="/settings?s=profile">{t("evidence.profile")}</BasedOn>;

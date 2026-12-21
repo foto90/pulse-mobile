@@ -33,5 +33,10 @@
     "withParts": "{{range}}: {{parts}}.",
     "empty": "Your week of {{range}} is in."
   },
-  "windDown": { "title": "Wind down", "body": "Bed by {{time}} to meet tonight’s sleep need." }
+  "windDown": { "title": "Wind down", "body": "Bed by {{time}} to meet tonight’s sleep need." },
+  "brief": {
+    "title": "Morning brief",
+    "question": "Write my morning brief",
+    "failed": "Today’s brief couldn’t be written. Tap to ask for it in the app."
+  }
 }

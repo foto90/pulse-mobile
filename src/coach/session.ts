@@ -11,6 +11,7 @@ import { apiKey, chatCount, coachSetup, lastCaptured, loadChat, memoriesChanged,
 import { CoachTransport, rateGuard, reportCoach, type CoachModel } from "./transport";
 import { testKey, type ProviderInput } from "./validate";
 import { createActivityGlance, type CoachActivity } from "./activity";
+import { deviceStrength } from "./hevyStore";
 
 /** The model for a turn: consent, a provider and model, and a key the keystore can read; else null. */
 export async function deviceModel(): Promise<CoachModel | null> {
@@ -71,6 +72,7 @@ export function deviceTransport(): CoachTransport {
     load: loadChat,
     save: saveChat,
     memories: visibleMemories,
+    sources: { strength: deviceStrength },
     remember: (chatId, text, model, provider) => void captureTurn(chatId, text, model, provider).catch(() => {}),
     onSaveError: (e) => console.warn(`[coach] saving the chat failed: ${e instanceof Error ? e.name : "error"}`),
   });

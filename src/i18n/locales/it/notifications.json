@@ -37,5 +37,10 @@
     "withParts": "{{range}}: {{parts}}.",
     "empty": "La tua settimana {{range}} è arrivata."
   },
-  "windDown": { "title": "Rilassati", "body": "A letto entro le {{time}} per soddisfare il bisogno di sonno di stanotte." }
+  "windDown": { "title": "Rilassati", "body": "A letto entro le {{time}} per soddisfare il bisogno di sonno di stanotte." },
+  "brief": {
+    "title": "Resoconto del mattino",
+    "question": "Scrivi il mio resoconto del mattino",
+    "failed": "Non sono riuscito a scrivere il resoconto di oggi. Tocca per chiederlo nell’app."
+  }
 }

@@ -37,5 +37,10 @@
     "withParts": "{{range}} : {{parts}}.",
     "empty": "Ta semaine du {{range}} est arrivée."
   },
-  "windDown": { "title": "Détente", "body": "Au lit avant {{time}} pour couvrir ton Sleep Need de ce soir." }
+  "windDown": { "title": "Détente", "body": "Au lit avant {{time}} pour couvrir ton Sleep Need de ce soir." },
+  "brief": {
+    "title": "Bilan du matin",
+    "question": "Écris mon bilan du matin",
+    "failed": "Le bilan du jour n’a pas pu être écrit. Touchez pour le demander dans l’app."
+  }
 }

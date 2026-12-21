@@ -251,7 +251,7 @@ function NotificationsCard({ s, timeZone }: { s: Prefs; timeZone: string }) {
     if (p !== "granted") toast.error(t("notif.blockedToast"));
     return p === "granted";
   };
-  const set = async (key: "recoveryReady" | "cantSync" | "strainTarget" | "healthMonitor" | "weeklyReport", on: boolean) => {
+  const set = async (key: "recoveryReady" | "cantSync" | "strainTarget" | "healthMonitor" | "weeklyReport" | "morningBrief", on: boolean) => {
     if (await allowed(on)) await s.update({ [key]: on });
   };
   const setCheckIn = async (on: boolean) => {
@@ -284,6 +284,7 @@ function NotificationsCard({ s, timeZone }: { s: Prefs; timeZone: string }) {
         </View>
       )}
       <SwitchRow rule={false} label={t("notif.recoveryReady")} hint={t("notif.recoveryReadyHint")} value={s.settings.recoveryReady} onChange={(v) => void set("recoveryReady", v)} disabled={denied} />
+      <SwitchRow label={t("notif.morningBrief")} hint={t("notif.morningBriefHint")} value={s.settings.morningBrief} onChange={(v) => void set("morningBrief", v)} disabled={denied} />
       <SwitchRow label={t("notif.cantSync")} hint={t("notif.cantSyncHint")} value={s.settings.cantSync} onChange={(v) => void set("cantSync", v)} disabled={denied} />
       <SwitchRow label={t("notif.strainTarget")} hint={t("notif.strainTargetHint")} value={s.settings.strainTarget} onChange={(v) => void set("strainTarget", v)} disabled={denied} />
       <SwitchRow

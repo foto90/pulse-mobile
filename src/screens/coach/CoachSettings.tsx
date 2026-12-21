@@ -19,6 +19,7 @@ import { GROUP_LABEL } from "@/ui/shells/LinkList";
 import { ConfirmDialog, Field, HINT, ROW, ROW_LABEL, ROW_RULE, ROW_VALUE, SmallButton, SwitchRow, TextField } from "@/screens/settings/controls";
 import { cn } from "@/ui/cn";
 import { ConnectProvider, Consent } from "./CoachSetup";
+import { HevySection } from "./HevySection";
 
 const failed = () => toast.error(i18n.t("coach:settings.saveFailed"));
 
@@ -109,6 +110,7 @@ export function CoachSettings() {
           </View>
         </View>
         <Notes key={setup.instructions ?? ""} saved={setup.instructions} />
+        <HevySection />
         <View className="gap-2">
           <Text className={GROUP_LABEL}>{t("settings.activities")}</Text>
           <SwitchRow rule={false} label={t("settings.analyze")} hint={t("settings.analyzeHint")} value={setup.autoAnalysis} onChange={(on) => void setAutoAnalysis(on).catch(failed)} />

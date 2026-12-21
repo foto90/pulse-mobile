@@ -30,7 +30,8 @@
     "get_health": "Проверяю твой Health Monitor…",
     "get_report": "Читаю твой отчёт…",
     "get_profile": "Проверяю твой профиль…",
-    "default": "Смотрю твои данные…"
+    "default": "Смотрю твои данные…",
+    "get_strength_workouts": "Читаю ваш журнал Hevy…"
   },
   "errors": {
     "limit": "Помедленнее. Попробуй ещё раз через минуту.",
@@ -148,7 +149,18 @@
     "chats": "Чаты",
     "chatsHint": "Хранятся на этом телефоне и видны только тебе.",
     "saving": "Сохраняю…",
-    "activities": "Активности"
+    "activities": "Активности",
+    "hevy": "Hevy",
+    "hevyHint": "С ключом API Hevy коуч видит ваши упражнения, подходы и веса. Он находится в Hevy: Настройки › Developer (нужен Hevy Pro).",
+    "hevyKey": "Ключ API Hevy",
+    "hevySave": "Проверить и сохранить",
+    "hevyTesting": "Проверка…",
+    "hevyRemove": "Удалить ключ Hevy",
+    "hevySaved": "Hevy подключён",
+    "hevyRemoved": "Ключ Hevy удалён",
+    "hevyErrorKey": "Hevy отклонил этот ключ. Проверьте его и попробуйте снова.",
+    "hevyErrorNetwork": "Нет связи с Hevy. Попробуйте снова.",
+    "hevyErrorFailed": "Hevy не отвечает. Попробуйте позже."
   },
   "setup": {
     "consentTitle": "Прежде чем начать",
@@ -225,7 +237,11 @@
     "open": "Открыть",
     "openLabel": "Открыть: {{what}}",
     "clear": "Явный эффект",
-    "unclear": "Неясно"
+    "unclear": "Неясно",
+    "strengthTitle": "Сила, {{start}} – {{end}}",
+    "noStrength": "Нет силовых тренировок за этот период.",
+    "hevyNotConnected": "Hevy не подключён. Добавьте ключ в настройках Coach.",
+    "hevyFailed": "Сейчас не удаётся прочитать Hevy."
   },
   "sleep": {
     "question": "Проанализируй мой сон с датой пробуждения {{day}}."

@@ -1,0 +1,67 @@
+// The morning brief after a run (src/coach/brief.ts writes it): once per local day, when the setting is on, today's
+// Recovery is scored and it is morning. The day is marked before the request, so a failing provider costs one request
+// a day at most; a failure still notifies, with a link that asks the coach for the brief in the app. Works headless:
+// the store and profile come from the run, the model from the coach's saved setup and key. Never throws.
+import { generateId } from "ai";
+import type { ScoreRow, Store } from "@/data/store";
+import type { Profile } from "@/data/types";
+import { i18n } from "@/i18n/config";
+import { localDay } from "@/lib/time";
+import { briefChat, briefDue, headlineOf, writeBrief } from "@/coach/brief";
+import { titleOf } from "@/coach/chats";
+import { deviceStrength } from "@/coach/hevyStore";
+import { deviceModel } from "@/coach/session";
+import { coachSetup } from "@/coach/storage";
+import { memoriesWhen } from "@/coach/remember";
+import { isOwnData, type AlertSource, type Markers } from "./decide";
+import { sendNow } from "./notify";
+import type { BackgroundSettings } from "./settings";
+
+export type BriefRun = {
+  store: Store;
+  profile: Profile;
+  settings: BackgroundSettings;
+  source: AlertSource;
+  markers: Markers;
+  row: ScoreRow | null;
+  now: number;
+  /** Writes the marker before the request (alerts.ts's readMarkers/writeMarkers). */
+  mark: (m: Partial<Markers>) => Promise<void>;
+};
+
+export const briefLink = (chatId: string) => `pulse://coach?c=${chatId}`;
+export const BRIEF_RETRY_LINK = "pulse://coach?brief=1";
+
+/** Writes, saves and announces today's brief when it is due. True when a notification went out. */
+export async function morningBriefAfterRun(r: BriefRun): Promise<boolean> {
+  const timeZone = r.profile.timeZone;
+  const today = localDay(r.now, timeZone);
+  const due = briefDue({
+    enabled: r.settings.morningBrief,
+    ownData: isOwnData(r.source),
+    recoveryToday: r.row?.recovery?.value ?? null,
+    lastDay: r.markers.briefDay,
+    today,
+    now: r.now,
+    timeZone,
+  });
+  if (!due) return false;
+  const model = await deviceModel().catch(() => null);
+  // No coach key: nothing to write with, and nothing to mark, so the brief starts the morning a key is saved.
+  if (!model) return false;
+  await r.mark({ briefDay: today });
+  const title = i18n.t("notifications:brief.title");
+  try {
+    const setup = await coachSetup();
+    const memories = await memoriesWhen(setup.memory !== false, () => r.store.coachMemories()).catch(() => []);
+    const ctx = { store: r.store, profile: r.profile, timeZone, today, now: r.now, sync: await r.store.getSyncState() };
+    const text = await writeBrief({ model: model.model, ctx, sources: { strength: deviceStrength }, notes: model.instructions, memories });
+    const chatId = `brief-${today}-${generateId().slice(0, 8)}`;
+    const messages = briefChat(i18n.t("notifications:brief.question"), text, { user: generateId(), assistant: generateId() });
+    await r.store.putCoachChat(chatId, titleOf(messages), messages, r.now);
+    return sendNow({ title, body: headlineOf(text), url: briefLink(chatId) });
+  } catch (e) {
+    console.warn("[brief]", e instanceof Error ? e.name : "error");
+    return sendNow({ title, body: i18n.t("notifications:brief.failed"), url: BRIEF_RETRY_LINK });
+  }
+}

@@ -42,5 +42,10 @@
   "windDown": {
     "title": "Gevşeme zamanı",
     "body": "Bu geceki uyku ihtiyacını karşılamak için {{time}} saatine kadar yatağa gir."
+  },
+  "brief": {
+    "title": "Sabah özeti",
+    "question": "Sabah özetimi yaz",
+    "failed": "Bugünün özeti yazılamadı. Uygulamada istemek için dokun."
   }
 }

@@ -46,5 +46,10 @@
   "windDown": {
     "title": "Hora de desacelerar",
     "body": "Na cama às {{time}} para cumprir o Sleep Need de hoje."
+  },
+  "brief": {
+    "title": "Resumo da manhã",
+    "question": "Escreva meu resumo da manhã",
+    "failed": "Não foi possível escrever o resumo de hoje. Toque para pedir no app."
   }
 }

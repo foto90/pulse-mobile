@@ -24,6 +24,8 @@ export type BackgroundSettings = {
   healthMonitor: boolean;
   /** "Weekly report ready", Monday morning once last week's report is complete. */
   weeklyReport: boolean;
+  /** The coach's morning brief (src/background/brief.ts), once a day when today's Recovery is ready. Needs a coach key. */
+  morningBrief: boolean;
 };
 
 /** The wind-down lead times Settings offers, in minutes. */
@@ -40,6 +42,7 @@ export const DEFAULT_SETTINGS: BackgroundSettings = {
   strainTarget: false,
   healthMonitor: false,
   weeklyReport: false,
+  morningBrief: false,
 };
 
 /** Settings › App's two earlier toggles ("1" on), kept before this module existed; moved into the settings once. */

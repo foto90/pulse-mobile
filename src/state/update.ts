@@ -12,8 +12,8 @@ import { apkFor, isNewer, parseRelease, type Release } from "@/lib/release";
 import { report } from "@/lib/telemetry";
 import { APP_VERSION } from "@/queries/settings";
 
-/** GitHub's latest-release endpoint for Pulse's repository. */
-export const RELEASES_URL = "https://api.github.com/repos/adityaongit/pulse-mobile/releases/latest";
+/** GitHub's latest-release endpoint: this personal fork's builds (.github/workflows/build-apk.yml). */
+export const RELEASES_URL = "https://api.github.com/repos/foto90/pulse-mobile/releases/latest";
 
 const CHECK_EVERY_MS = 24 * 60 * 60 * 1000;
 const TIMEOUT_MS = 15_000;

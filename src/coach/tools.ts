@@ -21,6 +21,7 @@ import { getSleep } from "@/queries/sleep";
 import { getStrain } from "@/queries/strain";
 import { TREND_METRICS, trendMetric, type TrendMetricKey } from "@/queries/trends";
 import { defaultTexts, type Texts } from "./texts";
+import type { StrengthResult } from "./hevy";
 
 const round = (v: number, dp = 0) => Math.round(v * 10 ** dp) / 10 ** dp;
 
@@ -139,11 +140,17 @@ export async function dayDigest(ctx: QueryCtx, day: string) {
   };
 }
 
+/** Sources outside Health Connect, passed in so tests never load the network or the keystore. */
+export type ToolSources = {
+  /** The last `days` days of strength workouts from Hevy (hevyStore.ts on the phone). */
+  strength?: (ctx: QueryCtx, days: number) => Promise<StrengthResult>;
+};
+
 /**
  * The tool set for this person. `t` gives each description (texts.ts). Parameter types and what each tool reads are
  * fixed here.
  */
-export function coachTools(ctx: QueryCtx, t: Texts = defaultTexts) {
+export function coachTools(ctx: QueryCtx, t: Texts = defaultTexts, sources: ToolSources = {}) {
   return {
     get_day: tool({
       description: t("tool.get_day"),
@@ -266,6 +273,11 @@ export function coachTools(ctx: QueryCtx, t: Texts = defaultTexts) {
           summary: r.insight,
         };
       },
+    }),
+    get_strength_workouts: tool({
+      description: t("tool.get_strength_workouts"),
+      inputSchema: z.object({ days: z.number().int().min(1).max(30).default(7).describe(t("tool.get_strength_workouts.days")) }),
+      execute: async ({ days }): Promise<StrengthResult> => (sources.strength ? sources.strength(ctx, days) : { workouts: null, reason: "not_connected" }),
     }),
     get_profile: tool({
       description: t("tool.get_profile"),

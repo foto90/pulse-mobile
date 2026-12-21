@@ -238,7 +238,9 @@
     "testTitle": "Recovery gotowe",
     "testBody": "{{body}} · test z Pulse",
     "testSent": "Powiadomienie testowe wysłane",
-    "testFailed": "Nie udało się pokazać powiadomienia"
+    "testFailed": "Nie udało się pokazać powiadomienia",
+    "morningBrief": "Poranne podsumowanie",
+    "morningBriefHint": "Gdy dzisiejsza Recovery jest gotowa: noc, wczorajsze treningi i jedzenie oraz plan na dziś, napisane Twoim kluczem AI. Wymaga synchronizacji w tle."
   },
   "live": {
     "status": {

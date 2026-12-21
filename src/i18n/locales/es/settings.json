@@ -237,7 +237,9 @@
     "testTitle": "Recovery listo",
     "testBody": "{{body}} · una prueba de Pulse",
     "testSent": "Notificación de prueba enviada",
-    "testFailed": "No se pudo mostrar una notificación"
+    "testFailed": "No se pudo mostrar una notificación",
+    "morningBrief": "Resumen de la mañana",
+    "morningBriefHint": "Cuando la Recovery de hoy esté lista: la noche, las sesiones y la comida de ayer y un plan para hoy, escritos con tu clave de IA. Necesita la sincronización en segundo plano."
   },
   "live": {
     "status": {

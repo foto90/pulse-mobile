@@ -30,7 +30,8 @@
     "get_health": "Je vérifie ton Health Monitor…",
     "get_report": "Je lis ton rapport…",
     "get_profile": "Je vérifie ton profil…",
-    "default": "J’examine tes données…"
+    "default": "J’examine tes données…",
+    "get_strength_workouts": "Je lis votre journal Hevy…"
   },
   "errors": {
     "limit": "Doucement. Réessaie dans un instant.",
@@ -148,7 +149,18 @@
     "chats": "Discussions",
     "chatsHint": "Enregistrées sur ce téléphone, visibles par toi seul.",
     "saving": "Enregistrement…",
-    "activities": "Activités"
+    "activities": "Activités",
+    "hevy": "Hevy",
+    "hevyHint": "Avec votre clé API Hevy, le coach voit vos exercices, séries et charges. Elle se trouve dans Hevy sous Réglages › Developer (Hevy Pro requis).",
+    "hevyKey": "Clé API Hevy",
+    "hevySave": "Tester et enregistrer",
+    "hevyTesting": "Test en cours…",
+    "hevyRemove": "Supprimer la clé Hevy",
+    "hevySaved": "Hevy connecté",
+    "hevyRemoved": "Clé Hevy supprimée",
+    "hevyErrorKey": "Hevy a refusé cette clé. Vérifiez-la et réessayez.",
+    "hevyErrorNetwork": "Pas de connexion à Hevy. Réessayez.",
+    "hevyErrorFailed": "Hevy ne répond pas. Réessayez plus tard."
   },
   "setup": {
     "consentTitle": "Avant de commencer",
@@ -225,7 +237,11 @@
     "open": "Ouvrir",
     "openLabel": "Ouvrir {{what}}",
     "clear": "Effet net",
-    "unclear": "Incertain"
+    "unclear": "Incertain",
+    "strengthTitle": "Force, {{start}} – {{end}}",
+    "noStrength": "Aucune séance de force sur cette période.",
+    "hevyNotConnected": "Hevy n’est pas connecté. Ajoutez votre clé dans les réglages du Coach.",
+    "hevyFailed": "Impossible de lire Hevy pour le moment."
   },
   "sleep": {
     "question": "Analyse mon sommeil se terminant le {{day}}."

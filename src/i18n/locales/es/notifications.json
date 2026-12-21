@@ -37,5 +37,10 @@
     "withParts": "{{range}}: {{parts}}.",
     "empty": "Ya está tu semana del {{range}}."
   },
-  "windDown": { "title": "A descansar", "body": "A la cama a las {{time}} para cubrir tu Sleep Need de esta noche." }
+  "windDown": { "title": "A descansar", "body": "A la cama a las {{time}} para cubrir tu Sleep Need de esta noche." },
+  "brief": {
+    "title": "Resumen de la mañana",
+    "question": "Escribe mi resumen de la mañana",
+    "failed": "No se pudo escribir el resumen de hoy. Toca para pedirlo en la app."
+  }
 }

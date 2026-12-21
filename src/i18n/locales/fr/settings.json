@@ -237,7 +237,9 @@
     "testTitle": "Recovery prête",
     "testBody": "{{body}} · un test de Pulse",
     "testSent": "Notification de test envoyée",
-    "testFailed": "Impossible d’afficher une notification"
+    "testFailed": "Impossible d’afficher une notification",
+    "morningBrief": "Bilan du matin",
+    "morningBriefHint": "Quand la Recovery du jour est prête : la nuit, les séances et les repas d’hier et un plan pour aujourd’hui, écrits avec votre clé IA. Nécessite la synchronisation en arrière-plan."
   },
   "live": {
     "status": {

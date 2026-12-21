@@ -236,7 +236,9 @@
     "testTitle": "Recovery ready",
     "testBody": "{{body}} · a test from Pulse",
     "testSent": "Test notification sent",
-    "testFailed": "Couldn’t show a notification"
+    "testFailed": "Couldn’t show a notification",
+    "morningBrief": "Morning brief",
+    "morningBriefHint": "When today’s Recovery is ready: last night, yesterday’s sessions and food, and a plan for today, written with your AI key. Needs background sync."
   },
   "live": {
     "status": {

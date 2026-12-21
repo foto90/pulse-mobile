@@ -30,7 +30,8 @@
     "get_health": "Health Monitor kontrol ediliyor…",
     "get_report": "Raporunuz inceleniyor…",
     "get_profile": "Profiliniz kontrol ediliyor…",
-    "default": "Verileriniz inceleniyor…"
+    "default": "Verileriniz inceleniyor…",
+    "get_strength_workouts": "Hevy kaydına bakıyorum…"
   },
   "errors": {
     "limit": "Biraz yavaşlayın. Birazdan tekrar deneyin.",
@@ -148,7 +149,18 @@
     "chats": "Sohbetler",
     "chatsHint": "Bu telefona kaydedilir ve yalnızca sizin tarafınızdan görülebilir.",
     "saving": "Kaydediliyor…",
-    "activities": "Aktiviteler"
+    "activities": "Aktiviteler",
+    "hevy": "Hevy",
+    "hevyHint": "Hevy API anahtarınla koç egzersizlerini, setlerini ve ağırlıklarını görür. Hevy’de Ayarlar › Developer altında bulunur (Hevy Pro gerekir).",
+    "hevyKey": "Hevy API anahtarı",
+    "hevySave": "Test et ve kaydet",
+    "hevyTesting": "Test ediliyor…",
+    "hevyRemove": "Hevy anahtarını kaldır",
+    "hevySaved": "Hevy bağlandı",
+    "hevyRemoved": "Hevy anahtarı kaldırıldı",
+    "hevyErrorKey": "Hevy bu anahtarı reddetti. Kontrol edip tekrar dene.",
+    "hevyErrorNetwork": "Hevy ile bağlantı yok. Tekrar dene.",
+    "hevyErrorFailed": "Hevy yanıt vermiyor. Daha sonra tekrar dene."
   },
   "setup": {
     "consentTitle": "Başlamadan önce",
@@ -225,7 +237,11 @@
     "open": "Aç",
     "openLabel": "{{what}} öğesini aç",
     "clear": "Belirgin etki",
-    "unclear": "Belirsiz"
+    "unclear": "Belirsiz",
+    "strengthTitle": "Kuvvet, {{start}} – {{end}}",
+    "noStrength": "Bu dönemde kuvvet antrenmanı yok.",
+    "hevyNotConnected": "Hevy bağlı değil. Anahtarını Coach ayarlarından ekle.",
+    "hevyFailed": "Hevy şu anda okunamıyor."
   },
   "sleep": {
     "question": "{{day}} tarihinde sona eren uykumu analiz et."

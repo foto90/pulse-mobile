@@ -236,7 +236,9 @@
     "testTitle": "Recovery hazır",
     "testBody": "{{body}} · Pulse'tan bir test",
     "testSent": "Test bildirimi gönderildi",
-    "testFailed": "Bildirim gösterilemedi"
+    "testFailed": "Bildirim gösterilemedi",
+    "morningBrief": "Sabah özeti",
+    "morningBriefHint": "Bugünün Recovery değeri hazır olduğunda: dün gece, dünkü antrenmanlar ve yemekler ve bugün için bir plan, yapay zekâ anahtarınla yazılır. Arka plan senkronizasyonu gerekir."
   },
   "live": {
     "status": {

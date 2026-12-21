@@ -41,5 +41,10 @@
     "withParts": "{{range}}: {{parts}}.",
     "empty": "Twój tydzień {{range}} jest już dostępny."
   },
-  "windDown": { "title": "Czas się wyciszyć", "body": "Połóż się do {{time}}, aby zrealizować dzisiejsze Sleep Need." }
+  "windDown": { "title": "Czas się wyciszyć", "body": "Połóż się do {{time}}, aby zrealizować dzisiejsze Sleep Need." },
+  "brief": {
+    "title": "Poranne podsumowanie",
+    "question": "Napisz moje poranne podsumowanie",
+    "failed": "Nie udało się napisać dzisiejszego podsumowania. Dotknij, aby poprosić o nie w aplikacji."
+  }
 }

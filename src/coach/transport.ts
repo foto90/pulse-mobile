@@ -11,7 +11,7 @@ import { failureToken, providerFailure, type FailureCode } from "./failure";
 import { coachHistory } from "./history";
 import { coachInstructions } from "./instructions";
 import { defaultTexts, type Texts } from "./texts";
-import { coachTools } from "./tools";
+import { coachTools, type ToolSources } from "./tools";
 import { activityFacts } from "./activity";
 import { selectedActivity } from "./activityChat";
 
@@ -35,6 +35,8 @@ export type CoachDeps = {
   /** Fire-and-forget capture of the turn's newest user message, called after the chat is saved. */
   remember?: (chatId: string, text: string, model: LanguageModel, provider: string) => void;
   texts?: Texts;
+  /** Sources beyond Health Connect for the tools (Hevy's strength log). */
+  sources?: ToolSources;
   /** The per-minute guard (default: 10 a minute, in memory). */
   allow?: () => boolean;
   /** Called when the save after a turn fails (the answer is still shown). */
@@ -112,7 +114,7 @@ async function turn(deps: CoachDeps, chatId: string, messages: UIMessage[], abor
   if (!ctx) throw new Error("profile" satisfies CoachProblem);
 
   const texts = deps.texts ?? defaultTexts;
-  const tools = coachTools(ctx, texts);
+  const tools = coachTools(ctx, texts, deps.sources);
   const stored = await deps.load(chatId).catch(() => null);
   const valid = await validateUIMessages({ messages: withCheckpoint(messages, stored), tools }).catch(() => null);
   if (!valid || valid.at(-1)?.role !== "user") throw new Error("bad_request" satisfies CoachProblem);

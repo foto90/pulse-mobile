@@ -33,5 +33,10 @@
     "withParts": "{{range}}: {{parts}}.",
     "empty": "Deine Woche vom {{range}} ist da."
   },
-  "windDown": { "title": "Runterkommen", "body": "Geh um {{time}} ins Bett, um den heutigen Sleep Need zu decken." }
+  "windDown": { "title": "Runterkommen", "body": "Geh um {{time}} ins Bett, um den heutigen Sleep Need zu decken." },
+  "brief": {
+    "title": "Morgenbericht",
+    "question": "Schreib meinen Morgenbericht",
+    "failed": "Der heutige Bericht konnte nicht geschrieben werden. Tippe, um ihn in der App anzufordern."
+  }
 }

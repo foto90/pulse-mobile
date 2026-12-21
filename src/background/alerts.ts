@@ -5,6 +5,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import type { ScoreRow, Store } from "@/data/store";
 import { addDays, localDay } from "@/lib/time";
 import { SOURCE_KEY } from "@/state/source";
+import { morningBriefAfterRun } from "./brief";
 import { decide, EMPTY_MARKERS, markSent, type Alert, type AlertSource, type Markers } from "./decide";
 import { cancelBedtime, notificationPermission, scheduleBedtime, sendNow } from "./notify";
 import { readSettings, type BackgroundSettings } from "./settings";
@@ -31,7 +32,7 @@ export async function readSource(): Promise<AlertSource> {
 }
 
 /** Any alert on (the check-in reminder is startup.ts's). */
-const anyAlert = (s: BackgroundSettings) => s.recoveryReady || s.cantSync || s.strainTarget || s.healthMonitor || s.weeklyReport || s.bedtime;
+const anyAlert = (s: BackgroundSettings) => s.recoveryReady || s.cantSync || s.strainTarget || s.healthMonitor || s.weeklyReport || s.bedtime || s.morningBrief;
 
 /** The bedtime reminder planned from yesterday's and today's rows. */
 const bedtimePlan = (s: BackgroundSettings, source: AlertSource, markers: Markers, rows: readonly ScoreRow[], today: string, timeZone: string, now: number) =>
@@ -86,6 +87,10 @@ export async function notifyAfterRun(store: Store, timeZone: string, now = Math.
     ];
     const sent: Alert[] = [];
     for (const a of due) if (await sendNow(a)) sent.push(a);
+    if (settings.morningBrief) {
+      const profile = await store.getProfile();
+      if (profile) await morningBriefAfterRun({ store, profile, settings, source, markers, row, now, mark: async (m) => writeMarkers({ ...(await readMarkers()), ...m }) });
+    }
     const bedtime = await applyPlan(bedtimePlan(settings, source, markers, rows, today, timeZone, now));
     // Re-read before writing: the other runtime (app or task) may have marked something since.
     if (sent.length || bedtime) await writeMarkers(markSent({ ...(await readMarkers()), ...bedtime }, sent));
