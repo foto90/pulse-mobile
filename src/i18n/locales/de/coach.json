@@ -253,5 +253,11 @@
     "spokenAnalyzing": "Coach analysiert diese Aktivität. Tippen, um den Chat zu öffnen.",
     "expand": "Erweitere diese Aktivitätsanalyse.",
     "napQuestion": "Analysiere mein Nickerchen am {{day}} ab {{time}}."
+  },
+  "home": {
+    "title": "Coach",
+    "briefTitle": "Morgenbericht",
+    "ask": "Frag nach dem heutigen Bericht: Schlaf, gestern und ein Plan.",
+    "setup": "Füge deinen KI-Schlüssel hinzu, um jeden Morgen einen Bericht zu bekommen."
   }
 }

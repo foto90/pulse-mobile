@@ -253,5 +253,11 @@
     "spokenAnalyzing": "Coach sta analizzando questa attività. Tocca per aprire la chat.",
     "expand": "Approfondisci questa analisi dell’attività.",
     "napQuestion": "Analizza il mio riposino del {{day}} iniziato alle {{time}}."
+  },
+  "home": {
+    "title": "Coach",
+    "briefTitle": "Resoconto del mattino",
+    "ask": "Chiedi il resoconto di oggi: sonno, ieri e un piano.",
+    "setup": "Aggiungi la tua chiave AI per avere un resoconto ogni mattina."
   }
 }

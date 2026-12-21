@@ -253,5 +253,11 @@
     "spokenAnalyzing": "Coach analyse cette activité. Touchez pour ouvrir la discussion.",
     "expand": "Développe cette analyse d’activité.",
     "napQuestion": "Analyse ma sieste du {{day}} commençant à {{time}}."
+  },
+  "home": {
+    "title": "Coach",
+    "briefTitle": "Bilan du matin",
+    "ask": "Demandez le bilan du jour : sommeil, hier et un plan.",
+    "setup": "Ajoutez votre clé IA pour recevoir un bilan chaque matin."
   }
 }

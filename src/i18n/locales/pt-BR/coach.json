@@ -253,5 +253,11 @@
     "spokenAnalyzing": "Coach está analisando esta atividade. Toque para abrir a conversa.",
     "expand": "Amplie esta análise de atividade.",
     "napQuestion": "Analise meu cochilo em {{day}} iniciado às {{time}}."
+  },
+  "home": {
+    "title": "Coach",
+    "briefTitle": "Resumo da manhã",
+    "ask": "Peça o resumo de hoje: sono, ontem e um plano.",
+    "setup": "Adicione sua chave de IA para receber um resumo toda manhã."
   }
 }

@@ -52,6 +52,7 @@ import { preloadWhenIdle, useScreen } from "../useScreen";
 import { EditDashboardButton } from "./EditDashboard";
 import { DetectedRow } from "../activity/ActivityCost";
 import { HeartRateTile } from "./HeartRateTile";
+import { HomeCoach } from "./HomeCoach";
 import { HomeInsight } from "./HomeInsight";
 import { HomeSkeleton } from "./HomeSkeleton";
 import { CardButtonLink, GradientBanner, IconLink } from "./parts";
@@ -146,6 +147,7 @@ function Home({ vm, timeZone }: { vm: HomePageVM; timeZone: string }) {
 
   // Home's blocks under the dials, keyed as Edit Home stores them; null where the day has nothing to show.
   const modules: Record<HomeModule, ReactNode> = {
+    coach: vm.isToday && <HomeCoach today={today} />,
     alert: vm.monitorAlert && <MonitorAlert alert={vm.monitorAlert} href={at("/health/monitor")} />,
     heartRate: vm.isToday && <HeartRateTile phoneOnly={!!vm.phone} />,
     monitor: vm.phone ? (

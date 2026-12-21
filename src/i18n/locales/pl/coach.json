@@ -253,5 +253,11 @@
     "spokenAnalyzing": "Coach analizuje tę aktywność. Dotknij, aby otworzyć czat.",
     "expand": "Rozwiń tę analizę aktywności.",
     "napQuestion": "Przeanalizuj moją drzemkę {{day}} rozpoczętą o {{time}}."
+  },
+  "home": {
+    "title": "Coach",
+    "briefTitle": "Poranne podsumowanie",
+    "ask": "Poproś o dzisiejsze podsumowanie: sen, wczoraj i plan.",
+    "setup": "Dodaj klucz AI, aby co rano dostawać podsumowanie."
   }
 }

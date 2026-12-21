@@ -253,5 +253,11 @@
     "spokenAnalyzing": "Coach bu aktiviteyi analiz ediyor. Sohbeti açmak için dokunun.",
     "expand": "Bu aktivite analizini genişlet.",
     "napQuestion": "{{day}} tarihinde {{time}} saatinde başlayan şekerlememi analiz et."
+  },
+  "home": {
+    "title": "Coach",
+    "briefTitle": "Sabah özeti",
+    "ask": "Bugünün özetini iste: uyku, dün ve bir plan.",
+    "setup": "Her sabah özet almak için yapay zekâ anahtarını ekle."
   }
 }
