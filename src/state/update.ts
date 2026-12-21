@@ -1,4 +1,4 @@
-// The in-app update notice. Once a day Pulse asks GitHub for its latest release, the one request it makes on its own,
+// The in-app update notice. Once an hour Pulse asks GitHub for its latest release, the one request it makes on its own,
 // carrying nothing about the person (docs/releases.md). When a newer version is out, Home and More show it; Update
 // downloads the APK for this phone's CPU into the app's cache and hands it to Android's installer, which asks the person
 // to confirm (and, the first time, to let Pulse install apps). Installing over the old version keeps the data, as long
@@ -15,7 +15,8 @@ import { APP_VERSION } from "@/queries/settings";
 /** GitHub's latest-release endpoint: this personal fork's builds (.github/workflows/build-apk.yml). */
 export const RELEASES_URL = "https://api.github.com/repos/foto90/pulse-mobile/releases/latest";
 
-const CHECK_EVERY_MS = 24 * 60 * 60 * 1000;
+// This fork ships often, so it asks every hour (GitHub allows 60 unauthenticated requests an hour per address).
+const CHECK_EVERY_MS = 60 * 60 * 1000;
 const TIMEOUT_MS = 15_000;
 /** The last check: when, and the release it found ({ checkedAt, release }). */
 const CACHE_KEY = "pulse.update";
