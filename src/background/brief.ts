@@ -15,6 +15,7 @@ import { coachSetup } from "@/coach/storage";
 import { memoriesWhen } from "@/coach/remember";
 import { isOwnData, type AlertSource, type Markers } from "./decide";
 import { sendNow } from "./notify";
+import { publishCoachWidget } from "@/widgets/coach";
 import type { BackgroundSettings } from "./settings";
 
 export type BriefRun = {
@@ -59,6 +60,7 @@ export async function morningBriefAfterRun(r: BriefRun): Promise<boolean> {
     const chatId = `brief-${today}-${generateId().slice(0, 8)}`;
     const messages = briefChat(i18n.t("notifications:brief.question"), text, { user: generateId(), assistant: generateId() });
     await r.store.putCoachChat(chatId, titleOf(messages), messages, r.now);
+    await publishCoachWidget(today, { store: r.store, timeZone });
     return sendNow({ title, body: headlineOf(text), url: briefLink(chatId) });
   } catch (e) {
     console.warn("[brief]", e instanceof Error ? e.name : "error");

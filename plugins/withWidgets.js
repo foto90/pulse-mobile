@@ -1,7 +1,7 @@
 // Only declarations belong in the generated app manifest. All widget code/resources live in the local Expo module.
 const { withAndroidManifest } = require("expo/config-plugins");
 const BASE = "app.pulse.widgets";
-const PROVIDERS = ["Small", "Medium", "Large"];
+const PROVIDERS = ["Small", "Medium", "Large", "Coach"];
 
 function addWidgetDeclarations(manifest) {
   const app = manifest.manifest?.application?.[0];

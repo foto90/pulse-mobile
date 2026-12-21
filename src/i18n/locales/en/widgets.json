@@ -4,7 +4,12 @@
   "sizes": {
     "small": "Small · one metric",
     "medium": "Medium · three metrics",
-    "large": "Large · six metrics + heart rate"
+    "large": "Large · six metrics + heart rate",
+    "coach": "Coach · morning brief"
+  },
+  "coach": {
+    "description": "This morning’s brief from your coach and today’s plan. Tap to read it.",
+    "empty": "Open Pulse Coach and turn on the morning brief."
   },
   "add": "Add widget",
   "added": "Confirm the widget on your home screen, then choose its metrics.",

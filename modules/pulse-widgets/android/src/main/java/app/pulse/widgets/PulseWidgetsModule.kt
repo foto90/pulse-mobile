@@ -15,6 +15,9 @@ class PulseWidgetsModule : Module() {
       val manager = AppWidgetManager.getInstance(ctx)
       listOf(PulseSmallWidgetProvider::class.java, PulseMediumWidgetProvider::class.java, PulseLargeWidgetProvider::class.java).any { manager.getAppWidgetIds(ComponentName(ctx, it)).isNotEmpty() }
     }
+    Function("hasCoachWidget") { hasCoachWidgets(context()) }
+    AsyncFunction("publishCoach") { summary: String -> val ctx = context(); CoachCache.write(ctx, summary); updateCoachWidgets(ctx) }
+    AsyncFunction("clearCoach") { val ctx = context(); CoachCache.clear(ctx); updateCoachWidgets(ctx) }
     AsyncFunction("epoch") { WidgetCache.epoch(context()) }
     AsyncFunction("publish") { snapshot: String, epoch: Double ->
       val ctx = context()
@@ -28,6 +31,7 @@ class PulseWidgetsModule : Module() {
         "small" -> PulseSmallWidgetProvider::class.java
         "medium" -> PulseMediumWidgetProvider::class.java
         "large" -> PulseLargeWidgetProvider::class.java
+        "coach" -> PulseCoachWidgetProvider::class.java
         else -> throw IllegalArgumentException("Unknown widget size")
       }
       val manager = AppWidgetManager.getInstance(ctx)

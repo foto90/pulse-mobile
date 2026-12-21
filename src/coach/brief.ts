@@ -44,6 +44,7 @@ Read, in this order: get_day for ${today} (readiness, Recovery, Strain Target), 
 Then write the brief:
 - The first line is a headline of at most 12 words, no markdown: the notification shows it alone.
 - Then four short groups of '- ' bullets, each opened by a bold label on its own line: Sleep and Recovery; Yesterday (each session: what went well and what did not, comparing exercises with their previous session and saying which lifts went up, held or dropped; no sessions means a rest day, say so in one line); Food (calories and protein logged yesterday against what training and recovery need; skip this group if nothing was logged); Today (one training recommendation inside today's Strain Target, with the next loads or reps for the main lift when the strength log allows it, and one sleep, recovery or food action).
+- End with one last line that starts with "→ " and gives today's plan in at most 14 words, no markdown (the home screen widget shows it).
 - At most 200 words. Only measurements from the tools; say what is missing instead of guessing.`;
 }
 
@@ -78,6 +79,13 @@ export function headlineOf(text: string): string {
   const first = text.split("\n").find((l) => l.trim()) ?? "";
   const clean = first.replace(/[*_#`>]/g, "").replace(/^\s*-\s*/, "").trim();
   return clean.length > 120 ? `${clean.slice(0, 119)}…` : clean;
+}
+
+/** Today's one-line plan: the last line starting with "→", without the arrow; null when the brief has none. */
+export function todayLineOf(text: string): string | null {
+  const line = text.split("\n").reverse().find((l) => l.trim().startsWith("→"));
+  const clean = line?.replace(/[*_`]/g, "").replace(/^\s*→\s*/, "").trim();
+  return clean ? (clean.length > 140 ? `${clean.slice(0, 139)}…` : clean) : null;
 }
 
 /** The brief as a saved chat: the question the person would have asked, then the coach's answer. */

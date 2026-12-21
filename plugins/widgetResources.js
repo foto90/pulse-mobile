@@ -7,6 +7,7 @@ function widgetStrings() {
     pulse_widget_choose_large: copy.chooseLarge, pulse_widget_save: copy.save, pulse_widget_cancel: copy.cancel, pulse_widget_empty: copy.emptySelection,
     pulse_widget_too_many: copy.tooMany, pulse_widget_description: copy.description,
     pulse_widget_small: copy.sizes.small, pulse_widget_medium: copy.sizes.medium, pulse_widget_large: copy.sizes.large,
+    pulse_widget_coach: copy.sizes.coach, pulse_widget_coach_description: copy.coach.description, pulse_widget_coach_empty: copy.coach.empty,
     ...Object.fromEntries(Object.entries(copy.state).map(([k, v]) => [`pulse_widget_${k}`, v])),
     ...Object.fromEntries(Object.entries(copy.labels).map(([key, value]) => [`pulse_widget_metric_${key}`, value])),
   };

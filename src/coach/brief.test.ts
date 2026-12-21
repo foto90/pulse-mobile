@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { briefChat, briefDue, briefPrompt, headlineOf } from "./brief";
+import { briefChat, briefDue, briefPrompt, headlineOf, todayLineOf } from "./brief";
 
 // 2026-12-21 in Rome (UTC+1): 06:30 local is 05:30Z.
 const at = (iso: string) => Math.floor(Date.parse(iso) / 1000);
@@ -30,6 +30,10 @@ describe("the brief", () => {
   it("takes the first line, without markdown, as the headline", () => {
     expect(headlineOf("\n**Recovery 72%: push day with a bench PR chance**\n- a\n- b")).toBe("Recovery 72%: push day with a bench PR chance");
     expect(headlineOf(`- ${"x".repeat(200)}`)).toHaveLength(120);
+  });
+  it("takes the last arrow line as today's plan", () => {
+    expect(todayLineOf("Headline\n- a\n→ **Push: bench 82.5 kg × 8**")).toBe("Push: bench 82.5 kg × 8");
+    expect(todayLineOf("Headline\n- a")).toBeNull();
   });
   it("saves as a question and an answer", () => {
     const m = briefChat("Morning brief", "Text", { user: "u1", assistant: "a1" });

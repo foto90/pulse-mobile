@@ -4,6 +4,7 @@ import { ChevronDown } from "lucide-react-native";
 import { requestWidget, widgetsAvailable } from "../../../modules/pulse-widgets";
 import { appState, queryCtx } from "@/state/app";
 import { refreshWidgets } from "@/widgets/publish";
+import { publishCoachWidget } from "@/widgets/coach";
 import { cn } from "@/ui/cn";
 import { haptic } from "@/ui/haptics";
 import { Icon } from "@/ui/Icon";
@@ -14,7 +15,7 @@ import { toast } from "@/ui/Toast";
 import { SectionShell } from "@/ui/shells/SectionShell";
 import { HINT, ROW, ROW_LABEL } from "./controls";
 
-const SIZES = ["small", "medium", "large"] as const;
+const SIZES = ["small", "medium", "large", "coach"] as const;
 
 /** Add widget: one row whose sizes open in a dropdown (the kit's MenuPanel); a pick asks the launcher to pin that size. */
 export function WidgetSettings() {
@@ -25,6 +26,7 @@ export function WidgetSettings() {
     try {
       const { source, profile } = appState();
       if (source && profile) await refreshWidgets(queryCtx(), source, { force: true });
+      if (size === "coach") await publishCoachWidget(queryCtx().today);
       toast.success(t(requestWidget(size) ? "added" : "manual"));
     } catch {
       toast.error(t("manual"));

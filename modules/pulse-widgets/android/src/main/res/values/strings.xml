@@ -12,6 +12,9 @@
   <string name="pulse_widget_small">Small · one metric</string>
   <string name="pulse_widget_medium">Medium · three metrics</string>
   <string name="pulse_widget_large">Large · six metrics + heart rate</string>
+  <string name="pulse_widget_coach">Coach · morning brief</string>
+  <string name="pulse_widget_coach_description">This morning’s brief from your coach and today’s plan. Tap to read it.</string>
+  <string name="pulse_widget_coach_empty">Open Pulse Coach and turn on the morning brief.</string>
   <string name="pulse_widget_demo">Sample data</string>
   <string name="pulse_widget_updated">Synced</string>
   <string name="pulse_widget_stale">Older sync · open Pulse</string>

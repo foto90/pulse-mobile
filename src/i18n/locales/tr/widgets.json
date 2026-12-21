@@ -4,7 +4,8 @@
   "sizes": {
     "small": "Küçük · tek ölçüm",
     "medium": "Orta · üç ölçüm",
-    "large": "Büyük · altı ölçüm + kalp atış hızı"
+    "large": "Büyük · altı ölçüm + kalp atış hızı",
+    "coach": "Coach · sabah özeti"
   },
   "add": "Widget ekle",
   "added": "Widget'ı ana ekranınızda onaylayın, ardından ölçümlerini seçin.",
@@ -39,5 +40,9 @@
     "rhr": "Dinlenik kalp atış hızı",
     "stress": "Stres",
     "heart_rate": "Kalp atış hızı"
+  },
+  "coach": {
+    "description": "Koçundan bu sabahın özeti ve bugünün planı. Okumak için dokun.",
+    "empty": "Pulse Coach’u aç ve sabah özetini etkinleştir."
   }
 }
