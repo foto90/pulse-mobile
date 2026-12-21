@@ -1,0 +1,60 @@
+# Personal APK: every push to the `personale` branch (or a manual run) builds an arm64 release APK on GitHub's runner,
+# with no Expo account: `expo prebuild` generates android/, Gradle builds it, and the APK goes to a GitHub release
+# v1.1.<run number>, named pulse-mobile-<version>-arm64.apk so the in-app update notice (src/state/update.ts) finds it.
+# The release build is signed with the template's fixed debug key, so each new APK installs over the previous one and
+# keeps the data. No Sentry DSN is set, so these builds send no error reports.
+name: Build APK
+
+on:
+  push:
+    branches: [personale]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-apk
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Version
+        id: v
+        run: |
+          v="1.1.${GITHUB_RUN_NUMBER}"
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+          jq --arg v "$v" --argjson c "$((GITHUB_RUN_NUMBER + 1000))" '.expo.version = $v | .expo.android.versionCode = $c' app.json > app.tmp && mv app.tmp app.json
+          jq --arg v "$v" '.version = $v' package.json > package.tmp && mv package.tmp package.json
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck && pnpm test
+      - name: Prebuild
+        run: npx expo prebuild --platform android --no-install --clean
+      - name: Gradle
+        working-directory: android
+        env:
+          GRADLE_OPTS: -Dorg.gradle.workers.max=2 -Xmx4g
+          ORG_GRADLE_PROJECT_reactNativeArchitectures: arm64-v8a
+          ORG_GRADLE_PROJECT_expo.useLegacyPackaging: "true"
+        run: ./gradlew assembleRelease --no-daemon
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          V: ${{ steps.v.outputs.version }}
+        run: |
+          apk="pulse-mobile-$V-arm64.apk"
+          cp android/app/build/outputs/apk/release/app-release.apk "$apk"
+          gh release create "v$V" "$apk" --target "$GITHUB_SHA" --title "Pulse Coach $V" --notes "Build ${GITHUB_SHA::7} from ${GITHUB_REF_NAME}."
