@@ -17,6 +17,7 @@ import { InfoButton } from "@/ui/shells/InfoButton";
 import { getHeartRate, getMonitor } from "@/queries/health";
 import type { HeartRateVM, MonitorVM } from "@/queries/types";
 import { refreshLiveHr, useLiveHr } from "@/state/liveHr";
+import { markMonitorSeen } from "@/state/monitorSeen";
 import { IntradayHrChart, IntradayHrChartSkeleton } from "@/ui/charts/IntradayHrChart";
 import { ZoneBars } from "@/ui/charts/ZoneBars";
 import { cardInfo } from "@/ui/shells/cardInfo";
@@ -182,6 +183,11 @@ export function MonitorScreen() {
   const { data, error, reload } = useDayScreen("monitor", getMonitor);
   const hr = useDayScreen("heartRate", getHeartRate);
   const now = useLiveDay(hr.data?.vm.isToday ?? false, hr.reload);
+  // Opening today's Monitor counts as seeing Home's vitals alert, which then stays away for the day.
+  const status = data?.d === data?.today ? data?.vm.count.value?.status : undefined;
+  useEffect(() => {
+    if (data && (status === "out" || status === "illness")) markMonitorSeen(data.today, status === "illness" ? "illness" : "flagged");
+  }, [data, status]);
   if (error || hr.error) {
     const retry = () => {
       if (error) reload();

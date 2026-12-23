@@ -14,6 +14,7 @@ import { addDays } from "@/lib/time";
 import { clock, DAY, formatDay, formatValue, rangeLabel } from "@/lib/format";
 import { activityHref, dayHref, napHref, stepDay } from "@/lib/url";
 import { getHome } from "@/queries/home";
+import { alertSeen, useMonitorSeen } from "@/state/monitorSeen";
 import { dashboardKeys, getHomeDashboard, type HomeDashboard } from "@/queries/homeExtras";
 import type { HomeVM, KeyStat, StressLevel } from "@/queries/types";
 import { Wordmark } from "@/ui/brand";
@@ -145,10 +146,12 @@ function Home({ vm, timeZone }: { vm: HomePageVM; timeZone: string }) {
   const imported = useMemo(() => vm.activities.items.flatMap((it) => (it.kind === "activity" ? [{ id: it.id, start: it.start, end: it.end }] : [])), [vm.activities.items]);
   const recorded = useRecordedRows(d, timeZone, imported);
 
+  const monitorSeen = useMonitorSeen();
+  const showAlert = vm.monitorAlert && !alertSeen(monitorSeen, d, vm.monitorAlert.kind);
   // Home's blocks under the dials, keyed as Edit Home stores them; null where the day has nothing to show.
   const modules: Record<HomeModule, ReactNode> = {
     coach: vm.isToday && <HomeCoach today={today} />,
-    alert: vm.monitorAlert && <MonitorAlert alert={vm.monitorAlert} href={at("/health/monitor")} />,
+    alert: showAlert && vm.monitorAlert && <MonitorAlert alert={vm.monitorAlert} href={at("/health/monitor")} />,
     heartRate: vm.isToday && <HeartRateTile phoneOnly={!!vm.phone} />,
     monitor: vm.phone ? (
       <PhoneActivity stats={vm.phone} link={{ d, today }} />
