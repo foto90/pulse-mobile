@@ -25,8 +25,11 @@ export type Markers = {
   /** The plan day and fire time (unix s) of the bedtime reminder last put on the schedule. */
   bedtimeDay: string | null;
   bedtimeAt: number | null;
-  /** The local day of the last morning brief (written or tried). */
+  /** The local day of the last morning brief (written, or given up on after BRIEF_TRIES failed attempts). */
   briefDay: string | null;
+  /** The day of the latest brief attempt and how many were tried that day, so a failure is retried on the next runs. */
+  briefTryDay: string | null;
+  briefTries: number;
 };
 export const EMPTY_MARKERS: Markers = {
   recoveryDay: null,
@@ -38,6 +41,8 @@ export const EMPTY_MARKERS: Markers = {
   bedtimeDay: null,
   bedtimeAt: null,
   briefDay: null,
+  briefTryDay: null,
+  briefTries: 0,
 };
 
 export type AlertSource = "health_connect" | "demo" | null;

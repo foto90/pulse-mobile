@@ -58,6 +58,9 @@ export type BriefDeps = {
 };
 
 /** The brief's text: headline on the first line, then the bullets. Throws when the provider fails. */
+/** The most model steps a brief takes: tool rounds, then the answer. */
+export const BRIEF_STEPS = 10;
+
 export async function writeBrief(d: BriefDeps): Promise<string> {
   const tools = coachTools(d.ctx, defaultTexts, d.sources);
   const r = await generateText({
@@ -65,8 +68,10 @@ export async function writeBrief(d: BriefDeps): Promise<string> {
     instructions: coachInstructions(d.ctx, defaultTexts, d.notes, d.memories),
     prompt: briefPrompt(d.ctx.today),
     tools: { get_day: tools.get_day, get_sleep: tools.get_sleep, get_activities: tools.get_activities, get_activity: tools.get_activity, get_strength_workouts: tools.get_strength_workouts },
-    stopWhen: isStepCount(8),
-    maxOutputTokens: 1200,
+    stopWhen: isStepCount(BRIEF_STEPS),
+    // The last steps answer without tools, so a brief that read a lot still ends in text rather than in a tool call.
+    prepareStep: ({ stepNumber }) => (stepNumber >= BRIEF_STEPS - 2 ? { toolChoice: "none" } : undefined),
+    maxOutputTokens: 3000,
     abortSignal: d.abortSignal,
   });
   const text = r.text.trim();

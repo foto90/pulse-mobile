@@ -13,6 +13,8 @@ import { deviceStrength } from "@/coach/hevyStore";
 import { deviceModel } from "@/coach/session";
 import { coachSetup } from "@/coach/storage";
 import { memoriesWhen } from "@/coach/remember";
+import { providerFailure } from "@/coach/failure";
+import { report } from "@/lib/telemetry";
 import { isOwnData, type AlertSource, type Markers } from "./decide";
 import { sendNow } from "./notify";
 import { publishCoachWidget } from "@/widgets/coach";
@@ -32,6 +34,8 @@ export type BriefRun = {
 
 export const briefLink = (chatId: string) => `pulse://coach?c=${chatId}`;
 export const BRIEF_RETRY_LINK = "pulse://coach?brief=1";
+/** Attempts a morning: a failure is retried silently on the next runs (every 15 to 30 minutes), then notified. */
+export const BRIEF_TRIES = 3;
 
 /** Writes, saves and announces today's brief when it is due. True when a notification went out. */
 export async function morningBriefAfterRun(r: BriefRun): Promise<boolean> {
@@ -50,7 +54,9 @@ export async function morningBriefAfterRun(r: BriefRun): Promise<boolean> {
   const model = await deviceModel().catch(() => null);
   // No coach key: nothing to write with, and nothing to mark, so the brief starts the morning a key is saved.
   if (!model) return false;
-  await r.mark({ briefDay: today });
+  // The try is counted before the request, so a run killed mid-request still counts.
+  const tries = (r.markers.briefTryDay === today ? r.markers.briefTries : 0) + 1;
+  await r.mark({ briefTryDay: today, briefTries: tries });
   const title = i18n.t("notifications:brief.title");
   try {
     const setup = await coachSetup();
@@ -60,10 +66,18 @@ export async function morningBriefAfterRun(r: BriefRun): Promise<boolean> {
     const chatId = `brief-${today}-${generateId().slice(0, 8)}`;
     const messages = briefChat(i18n.t("notifications:brief.question"), text, { user: generateId(), assistant: generateId() });
     await r.store.putCoachChat(chatId, titleOf(messages), messages, r.now);
+    await r.mark({ briefDay: today });
     await publishCoachWidget(today, { store: r.store, timeZone });
     return sendNow({ title, body: headlineOf(text), url: briefLink(chatId) });
   } catch (e) {
-    console.warn("[brief]", e instanceof Error ? e.name : "error");
-    return sendNow({ title, body: i18n.t("notifications:brief.failed"), url: BRIEF_RETRY_LINK });
+    const { code, status } = providerFailure(e);
+    const empty = e instanceof Error && e.message === "empty";
+    const why = empty ? "empty" : status === null ? code : `${code} ${status}`;
+    console.warn("[brief]", why, tries);
+    void report("coach.brief_failed", { provider: model.provider, code: empty ? "empty" : code, status: status ?? 0, tries });
+    if (tries < BRIEF_TRIES) return false;
+    await r.mark({ briefDay: today });
+    // The short code after the sentence says why (network, key 401, unavailable 529, empty…), for a bug report.
+    return sendNow({ title, body: `${i18n.t("notifications:brief.failed")} (${why})`, url: BRIEF_RETRY_LINK });
   }
 }
