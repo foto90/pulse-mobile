@@ -5,7 +5,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import type { ScoreRow, Store } from "@/data/store";
 import { addDays, localDay } from "@/lib/time";
 import { SOURCE_KEY } from "@/state/source";
-import { morningBriefAfterRun } from "./brief";
+import { briefReady, morningBriefAfterRun } from "./brief";
 import { decide, EMPTY_MARKERS, markSent, type Alert, type AlertSource, type Markers } from "./decide";
 import { cancelBedtime, notificationPermission, scheduleBedtime, sendNow } from "./notify";
 import { readSettings, type BackgroundSettings } from "./settings";
@@ -86,7 +86,10 @@ export async function notifyAfterRun(store: Store, timeZone: string, now = Math.
       }),
     ];
     const sent: Alert[] = [];
-    for (const a of due) if (await sendNow(a)) sent.push(a);
+    // With the morning brief on and a coach to write it, the brief carries today's Recovery in its title: one morning
+    // notification, not two (owner, 2026-12-25). The Recovery alert is marked as if sent, so it does not come later.
+    const merge = settings.morningBrief && (await briefReady());
+    for (const a of due) if ((merge && a.kind === "recovery") || (await sendNow(a))) sent.push(a);
     if (settings.morningBrief) {
       const profile = await store.getProfile();
       if (profile) await morningBriefAfterRun({ store, profile, settings, source, markers, row, now, mark: async (m) => writeMarkers({ ...(await readMarkers()), ...m }) });

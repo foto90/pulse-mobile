@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { briefChat, briefDue, briefPrompt, headlineOf, todayLineOf } from "./brief";
+import { briefChat, briefDue, briefPrompt, briefTitle, headlineOf, todayLineOf } from "./brief";
 
 // 2026-12-21 in Rome (UTC+1): 06:30 local is 05:30Z.
 const at = (iso: string) => Math.floor(Date.parse(iso) / 1000);
@@ -39,5 +39,12 @@ describe("the brief", () => {
     const m = briefChat("Morning brief", "Text", { user: "u1", assistant: "a1" });
     expect(m.map((x) => x.role)).toEqual(["user", "assistant"]);
     expect(m[1].parts).toEqual([{ type: "text", text: "Text" }]);
+  });
+});
+
+describe("briefTitle", () => {
+  it("carries today's Recovery when scored", () => {
+    expect(briefTitle("Resoconto del mattino", 21.4)).toBe("Resoconto del mattino · Recovery 21%");
+    expect(briefTitle("Resoconto del mattino", null)).toBe("Resoconto del mattino");
   });
 });

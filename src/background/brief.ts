@@ -7,11 +7,12 @@ import type { ScoreRow, Store } from "@/data/store";
 import type { Profile } from "@/data/types";
 import { i18n } from "@/i18n/config";
 import { localDay } from "@/lib/time";
-import { briefChat, briefDue, headlineOf, writeBrief } from "@/coach/brief";
+import { briefChat, briefDue, briefTitle, headlineOf, writeBrief } from "@/coach/brief";
 import { titleOf } from "@/coach/chats";
 import { deviceStrength } from "@/coach/hevyStore";
 import { deviceModel } from "@/coach/session";
 import { coachSetup } from "@/coach/storage";
+import { coachReady } from "@/coach/providers";
 import { memoriesWhen } from "@/coach/remember";
 import { providerFailure } from "@/coach/failure";
 import { report } from "@/lib/telemetry";
@@ -37,6 +38,12 @@ export const BRIEF_RETRY_LINK = "pulse://coach?brief=1";
 /** Attempts a morning: a failure is retried silently on the next runs (every 15 to 30 minutes), then notified. */
 export const BRIEF_TRIES = 3;
 
+/** Whether a brief can be written: a coach provider, model and consent are saved (the key is read at writing time). */
+export async function briefReady(): Promise<boolean> {
+  const s = await coachSetup().catch(() => null);
+  return !!s && coachReady(s) && !!s.provider && !!s.model;
+}
+
 /** Writes, saves and announces today's brief when it is due. True when a notification went out. */
 export async function morningBriefAfterRun(r: BriefRun): Promise<boolean> {
   const timeZone = r.profile.timeZone;
@@ -57,7 +64,7 @@ export async function morningBriefAfterRun(r: BriefRun): Promise<boolean> {
   // The try is counted before the request, so a run killed mid-request still counts.
   const tries = (r.markers.briefTryDay === today ? r.markers.briefTries : 0) + 1;
   await r.mark({ briefTryDay: today, briefTries: tries });
-  const title = i18n.t("notifications:brief.title");
+  const title = briefTitle(i18n.t("notifications:brief.title"), r.row?.recovery?.value);
   try {
     const setup = await coachSetup();
     const memories = await memoriesWhen(setup.memory !== false, () => r.store.coachMemories()).catch(() => []);

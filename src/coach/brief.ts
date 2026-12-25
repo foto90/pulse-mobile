@@ -79,6 +79,11 @@ export async function writeBrief(d: BriefDeps): Promise<string> {
   return text;
 }
 
+/** The brief's notification title, with today's Recovery when it is scored ("Morning brief · Recovery 21%"). */
+export function briefTitle(base: string, recovery: number | null | undefined): string {
+  return recovery == null ? base : `${base} · Recovery ${Math.round(recovery)}%`;
+}
+
 /** The headline for the notification: the first line without markdown, at most 120 characters. */
 export function headlineOf(text: string): string {
   const first = text.split("\n").find((l) => l.trim()) ?? "";
