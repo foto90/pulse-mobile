@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { briefChat, briefDue, briefPrompt, briefTitle, headlineOf, todayLineOf } from "./brief";
+import { briefChat, briefDue, briefPrompt, briefSummary, briefTitle, headlineOf, todayLineOf } from "./brief";
 
 // 2026-12-21 in Rome (UTC+1): 06:30 local is 05:30Z.
 const at = (iso: string) => Math.floor(Date.parse(iso) / 1000);
@@ -46,5 +46,13 @@ describe("briefTitle", () => {
   it("carries today's Recovery when scored", () => {
     expect(briefTitle("Resoconto del mattino", 21.4)).toBe("Resoconto del mattino · Recovery 21%");
     expect(briefTitle("Resoconto del mattino", null)).toBe("Resoconto del mattino");
+  });
+});
+
+describe("briefSummary", () => {
+  it("puts sleep and Recovery in one line", () => {
+    expect(briefSummary({ sleepLabel: "Sonno", sleep: 81.2, asleepMin: 430, recovery: 21, band: "È ora di recuperare" })).toBe("Sonno 81% (7 h 10 min) · Recovery 21%: È ora di recuperare");
+    expect(briefSummary({ sleepLabel: "Sonno", sleep: null, asleepMin: null, recovery: 64, band: null })).toBe("Recovery 64%");
+    expect(briefSummary({ sleepLabel: "Sonno", sleep: null, asleepMin: null, recovery: null, band: null })).toBeNull();
   });
 });
