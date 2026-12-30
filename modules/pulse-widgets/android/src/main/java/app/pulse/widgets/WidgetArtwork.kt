@@ -23,21 +23,21 @@ import kotlin.math.min
  * ignores font resources. So everything set in Pulse type (Barlow numbers, Figtree labels) is a bounded Canvas bitmap,
  * drawn for one theme: `night` picks values-night colours, whatever the app process is showing.
  */
-internal class WidgetArtwork(base: Context, night: Boolean) {
+internal class WidgetArtwork(base: Context, night: Boolean, palette: WidgetPalette? = null) {
   private val context = base.createConfigurationContext(Configuration(base.resources.configuration).apply {
     uiMode = (uiMode and Configuration.UI_MODE_NIGHT_MASK.inv()) or if (night) Configuration.UI_MODE_NIGHT_YES else Configuration.UI_MODE_NIGHT_NO
   })
   private val density = base.resources.displayMetrics.density.coerceAtMost(3f)
   private val fontScale = base.resources.configuration.fontScale.coerceIn(1f, 1.3f)
   private fun color(id: Int) = context.getColor(id)
-  private val fg = color(R.color.pulse_widget_fg)
-  private val secondary = color(R.color.pulse_widget_secondary)
-  private val muted = color(R.color.pulse_widget_muted)
-  private val track = color(R.color.pulse_widget_track)
-  private val card = color(R.color.pulse_widget_card)
-  private val cardTop = color(R.color.pulse_widget_card_top)
-  private val cardEdge = color(R.color.pulse_widget_card_edge)
-  private val warning = color(R.color.pulse_widget_warning_text)
+  private val fg = palette?.fg ?: color(R.color.pulse_widget_fg)
+  private val secondary = palette?.secondary ?: color(R.color.pulse_widget_secondary)
+  private val muted = palette?.muted ?: color(R.color.pulse_widget_muted)
+  private val track = palette?.track ?: color(R.color.pulse_widget_track)
+  private val card = palette?.card ?: color(R.color.pulse_widget_card)
+  private val cardTop = palette?.cardTop ?: color(R.color.pulse_widget_card_top)
+  private val cardEdge = palette?.cardEdge ?: color(R.color.pulse_widget_card_edge)
+  private val warning = palette?.warning ?: color(R.color.pulse_widget_warning_text)
   private val red = color(R.color.pulse_widget_red)
   private val numeric = context.resources.getFont(R.font.barlow_bold)
   private val numericUnit = context.resources.getFont(R.font.barlow_semibold)

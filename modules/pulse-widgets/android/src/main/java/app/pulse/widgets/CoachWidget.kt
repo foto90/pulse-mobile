@@ -81,6 +81,12 @@ internal fun coachViews(context: Context, id: Int, data: JSONObject?, nowMs: Lon
     line = null
     href = "pulse:///"
   }
+  WidgetTheme.palette(context)?.let { p ->
+    views.setInt(R.id.coach_bg, "setColorFilter", p.bg)
+    views.setTextColor(R.id.coach_label, p.accent)
+    views.setTextColor(R.id.coach_title, p.fg)
+    views.setTextColor(R.id.coach_today, p.secondary)
+  }
   views.setTextViewText(R.id.coach_label, if (brief != null) data?.optString("briefLabel")?.takeIf { it.isNotBlank() } ?: label else label)
   views.setTextViewText(R.id.coach_title, title)
   if (line != null) { views.setTextViewText(R.id.coach_today, line); views.setViewVisibility(R.id.coach_today, View.VISIBLE) }

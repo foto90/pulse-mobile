@@ -7,6 +7,11 @@
     "large": "Büyük · altı ölçüm + kalp atış hızı",
     "coach": "Coach · sabah özeti"
   },
+  "color": "Widget rengi",
+  "colorDark": "Koyu",
+  "colorSystem": "Telefon teması",
+  "colorWallpaper": "Duvar kağıdı",
+  "colorHint": "Metin, her renkte okunabilir kalması için açık ve koyu arasında geçiş yapar.",
   "add": "Widget ekle",
   "added": "Widget'ı ana ekranınızda onaylayın, ardından ölçümlerini seçin.",
   "manual": "Başlatıcınız uygulama içinden eklemeyi desteklemiyor. Ana ekranınıza uzun basın, Widget'lar'ı seçin, ardından Pulse'u bulun.",

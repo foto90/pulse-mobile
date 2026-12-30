@@ -11,6 +11,11 @@
     "description": "This morning’s brief from your coach and today’s plan. Tap to read it.",
     "empty": "Open Pulse Coach and turn on the morning brief."
   },
+  "color": "Widget colour",
+  "colorDark": "Dark",
+  "colorSystem": "Phone theme",
+  "colorWallpaper": "Wallpaper",
+  "colorHint": "Text switches between light and dark so it stays readable on any colour.",
   "add": "Add widget",
   "added": "Confirm the widget on your home screen, then choose its metrics.",
   "manual": "Your launcher does not offer in-app pinning. Long-press your home screen, choose Widgets, then Pulse.",

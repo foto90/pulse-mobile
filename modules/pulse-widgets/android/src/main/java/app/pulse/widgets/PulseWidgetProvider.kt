@@ -78,7 +78,18 @@ internal fun widgetViews(context: Context, id: Int, size: WidgetSize, snapshot: 
   // the light or dark one at apply time (RemoteViews.setIcon with a night-mode variant), so a theme switch needs no
   // update from Pulse. Earlier versions get the theme of the moment; the XML chrome follows the theme everywhere.
   val night = (context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
-  val arts = if (Build.VERSION.SDK_INT >= 31) listOf(WidgetArtwork(context, false), WidgetArtwork(context, true)) else listOf(WidgetArtwork(context, night))
+  // A fixed colour (WidgetTheme: dark by default) tints the chrome and draws the artwork once in its palette.
+  val palette = WidgetTheme.palette(context)
+  val arts = when {
+    palette != null -> listOf(WidgetArtwork(context, palette.dark, palette))
+    Build.VERSION.SDK_INT >= 31 -> listOf(WidgetArtwork(context, false), WidgetArtwork(context, true))
+    else -> listOf(WidgetArtwork(context, night))
+  }
+  if (palette != null) {
+    views.setInt(R.id.widget_bg, "setColorFilter", palette.bg)
+    views.setInt(R.id.widget_wordmark, "setColorFilter", palette.secondary)
+    views.setInt(R.id.widget_configure, "setColorFilter", palette.secondary)
+  }
   fun art(viewId: Int, draw: WidgetArtwork.() -> Bitmap) {
     if (arts.size == 2) views.setIcon(viewId, "setImageIcon", Icon.createWithBitmap(arts[0].draw()), Icon.createWithBitmap(arts[1].draw()))
     else views.setImageViewBitmap(viewId, arts[0].draw())

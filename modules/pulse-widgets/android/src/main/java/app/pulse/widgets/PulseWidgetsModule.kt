@@ -15,6 +15,8 @@ class PulseWidgetsModule : Module() {
       val manager = AppWidgetManager.getInstance(ctx)
       listOf(PulseSmallWidgetProvider::class.java, PulseMediumWidgetProvider::class.java, PulseLargeWidgetProvider::class.java).any { manager.getAppWidgetIds(ComponentName(ctx, it)).isNotEmpty() }
     }
+    Function("getTheme") { WidgetTheme.read(context()) }
+    AsyncFunction("setTheme") { theme: String -> val ctx = context(); WidgetTheme.write(ctx, theme); updateAllWidgets(ctx); updateCoachWidgets(ctx) }
     Function("hasCoachWidget") { hasCoachWidgets(context()) }
     AsyncFunction("publishCoach") { summary: String -> val ctx = context(); CoachCache.write(ctx, summary); updateCoachWidgets(ctx) }
     AsyncFunction("clearCoach") { val ctx = context(); CoachCache.clear(ctx); updateCoachWidgets(ctx) }
