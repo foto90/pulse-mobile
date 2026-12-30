@@ -39,7 +39,8 @@ describe("widget native configuration", () => {
       const hex = (n: number) => n.toString(16).padStart(2, "0");
       return `#${hex(Math.round(Number(m[4]) * 255))}${[m[1], m[2], m[3]].map((n) => hex(Number(n))).join("")}`;
     };
-    for (const [dir, palette] of [["values", LIGHT], ["values-night", DARK]] as const) {
+    // The widgets are always dark (owner, 2026-12-30): both folders hold the dark tokens.
+    for (const [dir, palette] of [["values", DARK], ["values-night", DARK]] as const) {
       const xml = readFileSync(`modules/pulse-widgets/android/src/main/res/${dir}/colors.xml`, "utf8");
       const colors = Object.fromEntries([...xml.matchAll(/<color name="pulse_widget_(\w+)">(#\w+)<\/color>/g)].map((m) => [m[1], m[2]]));
       expect(colors).toEqual(Object.fromEntries(Object.entries(TOKENS).map(([name, token]) => [name, android(palette[token])])));
